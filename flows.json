@@ -1,0 +1,170 @@
+[
+    {
+        "id": "2772acb402a41451",
+        "type": "tab",
+        "label": "Flow 1",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "5038425ee2f8c8ab",
+        "type": "mqtt-broker",
+        "name": "",
+        "broker": "host.docker.internal",
+        "port": 1883,
+        "clientid": "",
+        "autoConnect": true,
+        "usetls": false,
+        "protocolVersion": 4,
+        "keepalive": 60,
+        "cleansession": true,
+        "autoUnsubscribe": true,
+        "birthTopic": "",
+        "birthQos": "0",
+        "birthRetain": "false",
+        "birthPayload": "",
+        "birthMsg": {},
+        "closeTopic": "",
+        "closeQos": "0",
+        "closeRetain": "false",
+        "closePayload": "",
+        "closeMsg": {},
+        "willTopic": "",
+        "willQos": "0",
+        "willRetain": "false",
+        "willPayload": "",
+        "willMsg": {},
+        "userProps": "",
+        "sessionExpiry": ""
+    },
+    {
+        "id": "1f1b05714b65b3e9",
+        "type": "inject",
+        "z": "2772acb402a41451",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "5",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": " {\"temperature\": 25.5, \"sensor\": \"ESP32_01\"}",
+        "payloadType": "json",
+        "x": 196.00000190734863,
+        "y": 98.00000190734863,
+        "wires": [
+            [
+                "c875d50723522942"
+            ]
+        ]
+    },
+    {
+        "id": "c875d50723522942",
+        "type": "mqtt out",
+        "z": "2772acb402a41451",
+        "name": "",
+        "topic": "campus/lab1/temperature",
+        "qos": "",
+        "retain": "",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "5038425ee2f8c8ab",
+        "x": 570,
+        "y": 100,
+        "wires": []
+    },
+    {
+        "id": "f02e10c15ec42ee4",
+        "type": "inject",
+        "z": "2772acb402a41451",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "5",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": " {\"temperature\":20.6, \"sensor\": \"ESP32_01\"}",
+        "payloadType": "json",
+        "x": 170,
+        "y": 220,
+        "wires": [
+            [
+                "879f9e0357a468ed"
+            ]
+        ]
+    },
+    {
+        "id": "879f9e0357a468ed",
+        "type": "mqtt out",
+        "z": "2772acb402a41451",
+        "name": "",
+        "topic": "campus/lab2/temperature",
+        "qos": "",
+        "retain": "",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "5038425ee2f8c8ab",
+        "x": 570,
+        "y": 220,
+        "wires": []
+    },
+    {
+        "id": "f85a5b22d7206e3e",
+        "type": "inject",
+        "z": "2772acb402a41451",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "5",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": " {\"temperature\": 10, \"sensor\": \"ESP32_01\"}",
+        "payloadType": "json",
+        "x": 170,
+        "y": 340,
+        "wires": [
+            [
+                "0cac56a3725a1b11"
+            ]
+        ]
+    },
+    {
+        "id": "0cac56a3725a1b11",
+        "type": "mqtt out",
+        "z": "2772acb402a41451",
+        "name": "",
+        "topic": "campus/lab1/humidity",
+        "qos": "",
+        "retain": "",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "5038425ee2f8c8ab",
+        "x": 560,
+        "y": 340,
+        "wires": []
+    }
+]
